@@ -24,8 +24,8 @@
             <div class="filters-panel">
                 <h2>📤 Enviar Juego a Revisión</h2>
                 <div class="form-group">
-                    <label for="devTitle">Título del Juego</label>
-                    <input type="text" id="devTitle" placeholder="Ej. Cyber Andes 2077">
+                    <label for="devDescription">Descripción del Juego</label>
+                    <textarea id="devDescription" rows="3" placeholder="Cuenta de qué trata tu juego, su historia o puntos fuertes..."></textarea>
                 </div>
                 <div class="form-group">
                     <label for="devCategory">Categoría</label>
@@ -49,10 +49,23 @@
                     <label for="devPrice">Precio (S/ PEN)</label>
                     <input type="number" id="devPrice" value="45">
                 </div>
+                <div class="form-group">
+                    <label for="devVideoFile">🎬 Video del juego (.mp4 o .webm, máx. 60 MB)</label>
+                    <input type="file" id="devVideoFile" accept="video/mp4,video/webm">
+                </div>
+                <div class="form-group">
+                    <label for="devVideoUrl">...o escribe la ruta local del video (opcional, ej. VIDEOS/juego.mp4)</label>
+                    <input type="text" id="devVideoUrl" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="form-group">
+                    <label for="devGameFile">📦 Archivo del juego (.zip, .rar, .7z o .html, máx. 100 MB)</label>
+                    <input type="file" id="devGameFile" accept=".zip,.rar,.7z,.html">
+                </div>
                 <label class="checkbox-label mb-medium">
                     <input type="checkbox" id="devAi"> Declaro que contiene contenido generado 100% por IA
                 </label>
-                <button class="btn-primary full-width" onclick="uploadGame()">🚀 Subir y Enviar a Revisión Admin</button>
+                <div id="uploadStatus"></div>
+                <button class="btn-primary full-width" id="uploadBtn" onclick="uploadGame()">🚀 Subir y Enviar a Revisión Admin</button>
             </div>
 
             <div class="filters-panel">
@@ -71,6 +84,7 @@
                 <tr>
                     <th>Juego</th>
                     <th>Categoría</th>
+                    <th>Archivos</th>
                     <th>Estado de Revisión</th>
                     <th>Precio Actual (S/)</th>
                     <th>Acciones</th>
