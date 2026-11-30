@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayPixel | Detalle del Juego</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎮 PLAY<span>PIXEL</span></div>
+        <nav class="nav-controls">
+            <a href="index.html"><button class="btn-primary">🏪 Tienda</button></a>
+            <a href="dev.html"><button class="btn-outline">💻 Soy Desarrollador</button></a>
+            <a href="admin.html"><button class="btn-outline">🛡️ Soy Admin</button></a>
+            <button class="btn-outline" onclick="openModal('wishlistModal')">❤️ Deseos (<span id="wishCount">0</span>)</button>
+            <button class="btn-outline" onclick="openModal('historyModal')">📜 Historial</button>
+            <button class="btn-primary" onclick="openModal('cartModal')">🛒 Carrito (<span id="cartCount">0</span>)</button>
+            <button class="btn-accent" id="authBtn" onclick="openModal('authModal')">Iniciar Sesión / Registro</button>
+        </nav>
+    </header>
+
+    <main class="detail-container" id="gameDetailView"></main>
+
+    <!-- MODALES COMPARTIDOS -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Acceso y Creación de Cuenta</h3>
+                <button class="btn-outline" onclick="closeModal('authModal')">✖</button>
+            </div>
+            <div id="authMessage"></div>
+            <div class="form-group">
+                <label for="userNameInput">Nombre de Jugador</label>
+                <input type="text" id="userNameInput" placeholder="Ej. Camilo">
+            </div>
+            <div class="form-group">
+                <label for="userAgeInput">Edad (Validación obligatoria - RF8)</label>
+                <input type="number" id="userAgeInput" placeholder="Ej. 21">
+            </div>
+            <button class="btn-primary full-width" onclick="registerUser()">Ingresar / Crear Cuenta Segura</button>
+        </div>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Compra Rápida y Segura</h3>
+                <button class="btn-outline" onclick="closeModal('cartModal')">✖</button>
+            </div>
+            <div id="cartItems"></div>
+            <hr class="divider">
+            <div class="form-group">
+                <label for="paymentMethod">Método de Pago Local (Perú / LATAM)</label>
+                <select id="paymentMethod">
+                    <option value="Yape / Plin">📱 Yape / Plin (Instantáneo)</option>
+                    <option value="Tarjeta Crédito/Débito">💳 Tarjeta Visa / Mastercard</option>
+                    <option value="PagoEfectivo">💵 PagoEfectivo</option>
+                </select>
+            </div>
+            <div class="cart-total-row">
+                <span>Total a Pagar:</span>
+                <span id="cartTotal" class="total-amount">S/ 0.00</span>
+            </div>
+            <button class="btn-accent full-width" onclick="checkout()">⚡ Continuar al Pago</button>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="payTitle">Pago</h3>
+                <button class="btn-outline" onclick="closeModal('paymentModal')">✖</button>
+            </div>
+            <p class="subtitle mb-medium">Total a pagar: <strong id="payTotal" class="total-amount"></strong></p>
+            <div id="payMessage"></div>
+            <div id="payForm"></div>
+            <button class="btn-accent full-width" id="payBtn" onclick="processPayment()">Confirmar pago</button>
+        </div>
+    </div>
+
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✅ ¡Pago aprobado!</h3>
+                <button class="btn-outline" onclick="closeModal('downloadModal')">✖</button>
+            </div>
+            <p class="subtitle mb-medium">N° de operación: <strong id="downloadOp"></strong></p>
+            <div id="downloadItems"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>❤️ Mi Lista de Deseos</h3>
+                <button class="btn-outline" onclick="closeModal('wishlistModal')">✖</button>
+            </div>
+            <div id="wishlistItems"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📜 Historial de Transacciones</h3>
+                <button class="btn-outline" onclick="closeModal('historyModal')">✖</button>
+            </div>
+            <div id="historyItems"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="priceHistoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="priceModalTitle">📈 Histórico de Precios</h3>
+                <button class="btn-outline" onclick="closeModal('priceHistoryModal')">✖</button>
+            </div>
+            <div class="price-chart" id="priceChartContainer"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
