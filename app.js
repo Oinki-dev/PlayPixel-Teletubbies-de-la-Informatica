@@ -499,7 +499,7 @@ function openPaymentModal(method, total) {
             </div>
             <p class="subtitle mb-medium">Paga en cualquier agente, bodega o banca por internet indicando este código.
             Cuando hayas pagado, presiona el botón de abajo.</p>`;
-        btn.textContent = '✅ Ya realicé el pago (XD)';
+        btn.textContent = '✅ Ya realicé el pago';
     }
     openModal('paymentModal');
 }
